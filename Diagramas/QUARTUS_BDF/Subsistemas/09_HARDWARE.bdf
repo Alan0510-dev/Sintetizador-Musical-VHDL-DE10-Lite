@@ -1,0 +1,160 @@
+(header "graphic" (version "1.4"))
+
+(symbol
+	(rect 24 128 232 216)
+	(text "Teclados" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst0" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(symbol
+	(rect 314 128 522 216)
+	(text "PCF8575" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst1" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(symbol
+	(rect 604 128 812 216)
+	(text "DE10-Lite FPGA" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst2" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(symbol
+	(rect 894 128 1102 216)
+	(text "Filtro RC" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst3" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(symbol
+	(rect 1184 128 1392 216)
+	(text "LM386 5 V" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst4" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(symbol
+	(rect 1474 128 1682 216)
+	(text "Bocina" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst5" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(connector
+	(pt 232 172)
+	(pt 314 172)
+)
+(connector
+	(pt 522 172)
+	(pt 604 172)
+)
+(connector
+	(pt 812 172)
+	(pt 894 172)
+)
+(connector
+	(pt 1102 172)
+	(pt 1184 172)
+)
+(connector
+	(pt 1392 172)
+	(pt 1474 172)
+)

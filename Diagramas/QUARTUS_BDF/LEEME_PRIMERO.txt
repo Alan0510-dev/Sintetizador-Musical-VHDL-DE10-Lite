@@ -1,0 +1,27 @@
+DIAGRAMAS .BDF PARA QUARTUS PRIME LITE
+
+Abrir el archivo SINTETIZADOR_VLSI.qpf desde la carpeta del proyecto.
+En Quartus, usar File > Open y seleccionar:
+Diagramas_Quartus_BDF\General\DIAGRAMA_GENERAL_UNIFICADO.bdf
+
+Otros archivos:
+- Modulos: 20 diagramas de entradas, entidad VHDL y salidas
+- Subsistemas: 9 diagramas funcionales
+
+IMPORTANTE: LOS BDF SON GRAFICOS EXPLICATIVOS.
+No son instancias sintetizables ni representan todas las conexiones de los puertos.
+El top de compilacion sigue siendo top_sintetizador.vhd.
+Los .bdf no se agregan al .qsf para evitar cambiar la logica que ya compilo.
+La sintaxis utilizada replica bloques, puertos y conectores de archivos
+.bdf publicados originalmente por Quartus, pero no se pudieron abrir en
+Quartus Prime Lite localmente porque el programa no esta instalado aqui.
+
+ADVERTENCIAS DE COMPILACION:
+Si vuelve a aparecer el error 14703, seleccionar el modo de
+configuracion con Memory Initialization en Assignments > Device >
+Device and Pin Options > Configuration.
+Las advertencias de temporizacion deben revisarse antes de declarar
+el circuito listo para uso fisico.
+
+CONEXIONES I2C en el QSF: SDA GPIO[0] PIN_V10, SCL GPIO[1] PIN_W10.
+Verificar con el cableado real antes de encender.

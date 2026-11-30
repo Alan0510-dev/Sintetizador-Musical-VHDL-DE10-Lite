@@ -1,0 +1,38 @@
+{
+  "top_level": "top_sintetizador",
+  "device": "10M50DAF484C7G",
+  "clock_hz": 50000000,
+  "i2c_hz": 100000,
+  "sample_rate_hz": 48000,
+  "key_mapping": "6x4, 24 keys C4-B5",
+  "external_audio_amp": "LM386, 5 V from external breadboard supply module",
+  "simulation_files_included": false,
+  "vhdl_files": [
+    "VHDL/CONTROL/tick_generator.vhd",
+    "VHDL/CONTROL/button_pulse.vhd",
+    "VHDL/I2C/i2c_master.vhd",
+    "VHDL/I2C/pcf8575_driver.vhd",
+    "VHDL/TECLADO/teclado_scan.vhd",
+    "VHDL/TECLADO/antirrebote.vhd",
+    "VHDL/TECLADO/decodificador_notas.vhd",
+    "VHDL/CONTROL/control_principal.vhd",
+    "VHDL/DDS/dds_core.vhd",
+    "VHDL/DDS/generador_ondas.vhd",
+    "VHDL/AUDIO/adsr.vhd",
+    "VHDL/AUDIO/volumen_digital.vhd",
+    "VHDL/AUDIO/metronomo.vhd",
+    "VHDL/AUDIO/mezclador_audio.vhd",
+    "VHDL/AUDIO/pwm_audio.vhd",
+    "VHDL/SECUENCIADOR/memoria_eventos.vhd",
+    "VHDL/SECUENCIADOR/secuenciador.vhd",
+    "VHDL/INTERFAZ/interfaz_visual.vhd",
+    "top_sintetizador.vhd"
+  ],
+  "revision": "frecuencias_en_displays",
+  "cambios_2026_11_23": [
+    "frecuencia_display.vhd",
+    "SW3 selector de vista fuera de configuracion",
+    "diagrama unificado completo",
+    "top corregido con etiqueta ADSR_INST"
+  ]
+}

@@ -1,0 +1,79 @@
+(header "graphic" (version "1.4"))
+
+(symbol
+	(rect 24 128 232 216)
+	(text "Gate / retrigger" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst0" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(symbol
+	(rect 314 128 522 216)
+	(text "adsr" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst1" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(symbol
+	(rect 604 128 812 216)
+	(text "volumen_digital" (rect 8 0 224 15)(font "Arial" (font_size 9)))
+	(text "inst2" (rect 8 74 70 88)(font "Arial" )(invisible))
+	(port
+		(pt 0 44)
+		(input)
+		(text "IN" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "IN" (rect 24 36 49 52)(font "Arial" (font_size 8)))
+		(line (pt 0 44)(pt 16 44)(line_width 1))
+	)
+	(port
+		(pt 208 44)
+		(output)
+		(text "OUT" (rect 0 0 30 14)(font "Arial" (font_size 8)))
+		(text "OUT" (rect 172 36 197 52)(font "Arial" (font_size 8)))
+		(line (pt 208 44)(pt 192 44)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 72)(line_width 1))
+	)
+)
+
+(connector
+	(pt 232 172)
+	(pt 314 172)
+)
+(connector
+	(pt 522 172)
+	(pt 604 172)
+)
