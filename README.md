@@ -1,69 +1,146 @@
-# Sintetizador Musical VHDL — DE10-Lite
+# Sintetizador Musical Digital en VHDL — DE10-Lite
 
-Primera entrega del proyecto de sintetizador musical implementado en VHDL para la tarjeta Terasic DE10-Lite (MAX 10).
+## 1. Descripción del proyecto
 
-## Entrega 1: interfaz I²C y teclado
+Este proyecto consiste en el diseño e implementación de un sintetizador musical digital utilizando VHDL y una tarjeta FPGA Terasic DE10-Lite, basada en el dispositivo Intel MAX 10.
 
-Esta publicación reúne los módulos responsables de leer dos teclados matriciales mediante un expansor PCF8575, estabilizar las teclas detectadas y convertirlas en identificadores de nota.
+El sistema permite generar notas musicales mediante síntesis digital, controlar diferentes parámetros de sonido, utilizar dos teclados matriciales, grabar y reproducir secuencias musicales e incorporar un metrónomo independiente.
 
-### Estructura
+El desarrollo se realizó mediante una arquitectura modular, separando las funciones de entrada, procesamiento, control y generación de audio.
+
+## 2. Características principales
+
+- Generación de notas musicales mediante síntesis digital directa (DDS).
+- Generación de formas de onda cuadrada y triangular.
+- Control mediante dos teclados matriciales 4×4.
+- Comunicación con expansores de entradas y salidas PCF8575 mediante protocolo I²C.
+- Configuración de envolvente ADSR (Attack, Decay, Sustain y Release).
+- Control digital de volumen con cuatro niveles y silencio.
+- Grabación y reproducción de secuencias musicales.
+- Memoria para almacenar hasta 64 eventos musicales.
+- Metrónomo digital con cuatro velocidades.
+- Funcionamiento independiente y simultáneo del sintetizador y metrónomo.
+- Generación de audio mediante PWM.
+
+## 3. Hardware utilizado
+
+| Componente | Función |
+|---|---|
+| Terasic DE10-Lite | Plataforma FPGA principal |
+| Intel MAX 10 | Dispositivo lógico programable |
+| 2 teclados matriciales 4×4 | Entrada de notas musicales |
+| PCF8575 | Expansión de entradas y salidas mediante I²C |
+| Módulo amplificador LM386 | Amplificación de la señal de audio |
+| Bocina de 8 Ω | Reproducción del sonido |
+| Filtro de salida | Acondicionamiento de la señal PWM |
+| Fuente externa de 5 V | Alimentación de los módulos externos |
+
+## 4. Arquitectura del sistema
+
+El sintetizador utiliza una arquitectura modular organizada en las siguientes etapas:
+
+1. **Entrada:** lectura de los teclados matriciales mediante el expansor PCF8575 y comunicación I²C.
+2. **Control:** interpretación de las notas, selección de modos y administración de las funciones del sistema.
+3. **Generación de sonido:** utilización de DDS para producir las frecuencias musicales y las formas de onda.
+4. **Procesamiento de audio:** aplicación de envolvente ADSR y control de volumen.
+5. **Secuenciación:** almacenamiento, grabación y reproducción de eventos musicales.
+6. **Metrónomo y mezcla:** generación del pulso rítmico y combinación de las señales de audio.
+7. **Salida:** generación de PWM y conexión con la etapa de amplificación.
+
+## 5. Organización del repositorio
 
 ```text
-VHDL/
-├── I2C/
-│   ├── i2c_master.vhd
-│   └── pcf8575_driver.vhd
-└── TECLADO/
-    ├── teclado_scan.vhd
-    ├── antirrebote.vhd
-    └── decodificador_notas.vhd
-
-Diagramas/
-└── Teclado/
-    └── diagrama_teclado.md
+Sintetizador-Musical-VHDL-DE10-Lite/
+│
+├── VHDL/
+│   ├── I2C/
+│   ├── TECLADO/
+│   ├── DDS/
+│   ├── CONTROL/
+│   ├── AUDIO/
+│   ├── INTERFAZ/
+│   └── SECUENCIADOR/
+│
+├── Diagramas/
+│   ├── Teclado/
+│   └── QUARTUS_BDF/
+│       ├── General/
+│       ├── Modulos/
+│       └── Subsistemas/
+│
+├── Documentacion/
+│   ├── Asignacion_de_pines.md
+│   ├── Conexiones_fisicas.md
+│   ├── Controles_y_operacion.md
+│   ├── project_manifest.json
+│   └── Tabla_frecuencias.md
+│
+├── top_sintetizador.vhd
+├── SINTETIZADOR_VLSI.qpf
+├── SINTETIZADOR_VLSI.qsf
+├── SINTETIZADOR_VLSI.sdc
+└── README.md
 ```
 
-### Descripción de los módulos
+## 6. Módulos principales
 
-| Archivo | Responsabilidad |
+| Módulo | Responsabilidad |
 |---|---|
-| `i2c_master.vhd` | Implementa el maestro I²C para las operaciones de lectura y escritura. |
-| `pcf8575_driver.vhd` | Gestiona las transacciones con el expansor PCF8575 y utiliza `i2c_master`. |
-| `teclado_scan.vhd` | Realiza el barrido de seis filas y obtiene el estado de las columnas. |
-| `antirrebote.vhd` | Estabiliza las 24 señales de tecla detectadas durante varios barridos. |
-| `decodificador_notas.vhd` | Convierte el vector de 24 teclas en un identificador de nota, señal de compuerta y pulso de retrigger. |
+| I2C | Comunicación con los expansores PCF8575 |
+| TECLADO | Lectura, antirrebote y decodificación de notas |
+| DDS | Generación digital de frecuencias y formas de onda |
+| CONTROL | Administración de los modos y señales de control |
+| AUDIO | Envolvente ADSR, volumen, mezcla, metrónomo y PWM |
+| SECUENCIADOR | Memoria de eventos y reproducción de secuencias |
+| INTERFAZ | Visualización de información mediante displays |
+| TOP | Integración general de los módulos del sintetizador |
 
-### Parámetros de diseño
+## 7. Compilación del proyecto
 
-- FPGA objetivo: MAX 10 `10M50DAF484C7G` de la Terasic DE10-Lite.
-- Reloj del sistema: 50 MHz.
-- Frecuencia I²C configurada por defecto: 100 kHz.
-- Expansor de E/S: PCF8575, dirección de 7 bits `0x20` por defecto.
-- Matriz lógica: seis filas por cuatro columnas, para 24 teclas.
-- Rango lógico de notas: C4–B5.
+Para abrir y compilar el proyecto se requiere Quartus Prime Lite Edition.
 
-### Flujo funcional
+Procedimiento:
 
-1. `i2c_master` genera las transacciones I²C.
-2. `pcf8575_driver` proporciona la interfaz de control del PCF8575.
-3. `teclado_scan` activa una fila a la vez, lee las columnas y construye el vector de 24 teclas.
-4. `antirrebote` estabiliza el vector de teclas.
-5. `decodificador_notas` selecciona una nota y genera las señales de control correspondientes.
+1. Descargar o clonar el repositorio.
+2. Abrir Quartus Prime Lite.
+3. Seleccionar **File → Open Project**.
+4. Localizar el archivo `SINTETIZADOR_VLSI.qpf`.
+5. Verificar que los archivos fuente y las asignaciones de pines estén disponibles.
+6. Ejecutar **Processing → Start Compilation**.
+7. Una vez finalizada la compilación, utilizar el programador de Quartus para cargar el archivo `.sof` generado en la FPGA DE10-Lite.
 
-### Verificación reportada
+## 8. Pruebas y funcionamiento
 
-En las pruebas físicas reportadas para el proyecto integrado en la DE10-Lite:
+Durante la validación en hardware se comprobaron las siguientes funciones:
 
-- Los dos teclados fueron reconocidos por la interfaz.
-- Las pulsaciones provocaron cambios en la frecuencia mostrada en los displays.
-- Se comprobaron notas de ambas octavas.
+- Lectura de ambos teclados.
+- Generación de frecuencias musicales.
+- Selección de formas de onda.
+- Ajuste de volumen.
+- Funcionamiento de la envolvente ADSR.
+- Grabación y reproducción de secuencias.
+- Funcionamiento del metrónomo.
+- Mezcla del sintetizador y metrónomo de manera independiente y simultánea.
+- Reproducción de audio mediante la etapa de amplificación externa.
 
-Estas observaciones corresponden a pruebas del sistema integrado. Esta primera entrega contiene únicamente el subsistema I²C/teclado y no incluye todavía el nivel superior ni todos los módulos necesarios para compilar el sintetizador completo de forma independiente.
+Las pruebas permitieron verificar el funcionamiento integrado de los principales módulos del sistema.
 
-### Integración posterior
+## 9. Documentación adicional
 
-Los siguientes avances incorporarán el nivel superior y los demás subsistemas del sintetizador: DDS, generación de ondas, ADSR, volumen, metrónomo, memoria de eventos, secuenciador y salida de audio PWM.
+En la carpeta `Diagramas` se encuentran los diagramas de bloques y subsistemas utilizados durante el desarrollo.
 
-## Diagramas
+En la carpeta `Documentacion` se incluyen los archivos relacionados con las asignaciones de pines, conexiones físicas, operación del sistema, manifiesto y frecuencias musicales.
 
-El archivo `Diagramas/Teclado/diagrama_teclado.md` contiene el diagrama funcional del subsistema en sintaxis Mermaid.
+## 10. Tecnologías utilizadas
+
+- VHDL.
+- FPGA Intel MAX 10.
+- Tarjeta Terasic DE10-Lite.
+- Quartus Prime Lite.
+- Protocolo de comunicación I²C.
+- Modulación por ancho de pulso (PWM).
+- Síntesis digital directa (DDS).
+
+---
+
+**Proyecto académico: Sintetizador Musical Digital en FPGA DE10-Lite.**
